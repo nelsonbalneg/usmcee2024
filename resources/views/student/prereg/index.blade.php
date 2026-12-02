@@ -659,28 +659,95 @@
 
             </div>
         @else
-            <div class="flex gap-3 p-4 mb-4 text-sm text-red-500 rounded-md bg-red-50 dark:bg-red-400/20">
-                <i data-lucide="check-circle" class="inline-block size-4 mt-0.5 shrink-0"></i>
-                <div>
-                    <h6 class="mb-1"> <span class="font-bold">Information!</span> USMCEE PREREGISTRATION UPDATE.
-                    </h6>
-                    <ul class="ml-2 list-disc list-inside">
-                        <li>{{ $preregMessage }}</li>
+            @php
+                $isPreregEnded = \Illuminate\Support\Str::contains(strtolower($preregMessage ?? ''), 'ended');
+                $infoVariant = $isPreregEnded ? 'rose' : 'amber';
+                $infoIcon = $isPreregEnded ? 'calendar-x' : 'calendar-clock';
+                $infoBadge = $isPreregEnded ? 'Schedule Closed' : 'Upcoming Schedule';
+                $batchNumber = (int) ($result->confirmation_batch ?? 0);
+                $batchStart = $batchNumber === 2 ? $start : ($batchNumber === 1 ? $start_batch_1 : null);
+                $batchEnd = $batchNumber === 2 ? $end : ($batchNumber === 1 ? $end_batch_1 : null);
+            @endphp
 
-                    </ul>
-                </div>
-            </div>
+            <x-prereg-info-card
+                :variant="$infoVariant"
+                :icon="$infoIcon"
+                eyebrow="USMCEE Pre-registration Update"
+                :badge="$infoBadge"
+                title="Pre-registration Status Notice"
+                :message="$preregMessage">
+                <ul class="space-y-2 text-sm leading-6 text-slate-600 prereg-info-list">
+                    @if ($batchNumber > 0 && $batchStart && $batchEnd)
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="clock-3" class="size-4 mt-1 shrink-0 {{ $isPreregEnded ? 'text-rose-500' : 'text-amber-500' }}"></i>
+                            <span>
+                                <strong class="font-semibold text-slate-800 prereg-info-strong">Batch {{ $batchNumber }} Schedule:</strong>
+                                {{ $batchStart->format('F j, Y g:i A') }} &ndash; {{ $batchEnd->format('F j, Y g:i A') }}
+                            </span>
+                        </li>
+                    @endif
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="info" class="size-4 mt-1 shrink-0 {{ $isPreregEnded ? 'text-rose-500' : 'text-amber-500' }}"></i>
+                        <span>
+                            {{ $isPreregEnded
+                                ? 'The pre-registration window for your batch has closed. Please monitor official announcements or contact admissions if you need assistance.'
+                                : 'Your pre-registration portal will open automatically once your assigned batch schedule starts.' }}
+                        </span>
+                    </li>
+                </ul>
+
+                <x-slot:actions>
+                    <a href="{{ route('student.cee.result') }}"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white transition rounded-xl shadow-xs bg-emerald-600 hover:bg-emerald-700">
+                        <i data-lucide="award" class="size-4"></i>
+                        View CEE Result
+                    </a>
+                    <a href="{{ route('student.dashboard') }}"
+                        class="prereg-info-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold transition border rounded-xl border-slate-200 bg-white text-slate-700 hover:bg-slate-50">
+                        <i data-lucide="layout-dashboard" class="size-4"></i>
+                        Back to Dashboard
+                    </a>
+                </x-slot:actions>
+            </x-prereg-info-card>
         @endif
     @else
-        <div
-            class="mb-4 text-yellow-700 bg-yellow-100 border-yellow-500 alert dark:bg-yellow-500/20 dark:border-yellow-400 dark:text-yellow-300">
-            <div>
-                <h6 class="mb-1"> <span class="font-bold">Information!</span> USMCEE PREREGISTRATION UPDATE.</h6>
-                <ul class="ml-2 list-disc list-inside">
-                    <li>Please wait for the official preregistration schedule.</li>
-                </ul>
-            </div>
-        </div>
+        <x-prereg-info-card
+            variant="amber"
+            icon="calendar-clock"
+            eyebrow="USMCEE Pre-registration Update"
+            badge="Pending Schedule"
+            title="Information! Pre-registration Not Yet Available"
+            message="Please wait for the official pre-registration schedule.">
+            <ul class="space-y-2 text-sm leading-6 text-slate-600 prereg-info-list">
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="check-circle-2" class="size-4 mt-1 shrink-0 text-amber-500"></i>
+                    <span>
+                        <strong class="font-semibold text-slate-800 prereg-info-strong">Check Your CEE Result:</strong>
+                        Pre-registration becomes available once your CEE result is posted and meets the qualifying CSA requirement.
+                    </span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="bell-ring" class="size-4 mt-1 shrink-0 text-amber-500"></i>
+                    <span>
+                        <strong class="font-semibold text-slate-800 prereg-info-strong">Watch for Announcements:</strong>
+                        Monitor the student dashboard and official USM channels for your batch pre-registration schedule.
+                    </span>
+                </li>
+            </ul>
+
+            <x-slot:actions>
+                <a href="{{ route('student.cee.result') }}"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white transition rounded-xl shadow-xs bg-emerald-600 hover:bg-emerald-700">
+                    <i data-lucide="award" class="size-4"></i>
+                    Check CEE Result
+                </a>
+                <a href="{{ route('student.dashboard') }}"
+                    class="prereg-info-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold transition border rounded-xl border-slate-200 bg-white text-slate-700 hover:bg-slate-50">
+                    <i data-lucide="layout-dashboard" class="size-4"></i>
+                    Back to Dashboard
+                </a>
+            </x-slot:actions>
+        </x-prereg-info-card>
     @endif
 
 @endsection

@@ -57,3 +57,46 @@ html:is(.dark, [data-mode="dark"]) .student-dashboard .bg-yellow-100 { backgroun
 html:is(.dark, [data-mode="dark"]) .student-dashboard :is(.bg-purple-100,.bg-purple-50) { background:#342650!important;color:#d8b4fe!important;border-color:#60477b!important; }
 html:is(.dark, [data-mode="dark"]) .student-dashboard .bg-indigo-100 { background:#2b2c55!important;color:#c7d2fe!important; }
 html:is(.dark, [data-mode="dark"]) .student-dashboard .bg-rose-50 { background:#422735!important;color:#fda4af!important;border-color:#724052!important; }
+
+/* Pre-registration information & update cards */
+html:is(.dark, [data-mode="dark"]) .prereg-info-card {
+    background: #162537 !important;
+    border-color: #334155 !important;
+}
+html:is(.dark, [data-mode="dark"]) .prereg-info-card--amber { border-color: rgba(245, 158, 11, 0.35) !important; }
+html:is(.dark, [data-mode="dark"]) .prereg-info-card--rose { border-color: rgba(244, 63, 94, 0.35) !important; }
+html:is(.dark, [data-mode="dark"]) .prereg-info-card--sky { border-color: rgba(56, 189, 248, 0.35) !important; }
+html:is(.dark, [data-mode="dark"]) .prereg-info-card .prereg-info-title,
+html:is(.dark, [data-mode="dark"]) .prereg-info-card .prereg-info-strong { color: #f1f5f9 !important; }
+html:is(.dark, [data-mode="dark"]) .prereg-info-card .prereg-info-message { color: #e2e8f0 !important; }
+html:is(.dark, [data-mode="dark"]) .prereg-info-card .prereg-info-list { color: #cbd5e1 !important; }
+html:is(.dark, [data-mode="dark"]) .prereg-info-card .prereg-info-panel {
+    background: #101d2c !important;
+    border-color: #334155 !important;
+}
+html:is(.dark, [data-mode="dark"]) .prereg-info-card--amber .prereg-info-icon,
+html:is(.dark, [data-mode="dark"]) .prereg-info-card--amber .prereg-info-badge {
+    background: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+    color: #fcd34d !important;
+}
+html:is(.dark, [data-mode="dark"]) .prereg-info-card--rose .prereg-info-icon,
+html:is(.dark, [data-mode="dark"]) .prereg-info-card--rose .prereg-info-badge {
+    background: rgba(244, 63, 94, 0.16) !important;
+    border-color: rgba(244, 63, 94, 0.35) !important;
+    color: #fda4af !important;
+}
+html:is(.dark, [data-mode="dark"]) .prereg-info-card--sky .prereg-info-icon,
+html:is(.dark, [data-mode="dark"]) .prereg-info-card--sky .prereg-info-badge {
+    background: rgba(56, 189, 248, 0.16) !important;
+    border-color: rgba(56, 189, 248, 0.35) !important;
+    color: #7dd3fc !important;
+}
+html:is(.dark, [data-mode="dark"]) .prereg-info-card .prereg-info-btn-secondary {
+    background: #1e2f44 !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+}
+html:is(.dark, [data-mode="dark"]) .prereg-info-card .prereg-info-btn-secondary:hover {
+    background: #273c56 !important;
+}

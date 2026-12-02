@@ -704,23 +704,34 @@
             </div><!--end col-->
         @else
             <div class="xl:col-span-12">
-                <div class="flex gap-3 p-4 text-sm rounded-md text-sky-500 bg-sky-50 dark:bg-sky-400/20">
-                    <i data-lucide="check-circle" class="inline-block size-4 mt-0.5 shrink-0"></i>
-                    <div>
-                        <h6 class="mb-1"> <span class="font-bold">Information!</span> USMCEE PREREGISTRATION UPDATE.
-                        </h6>
-                        <ul class="ml-2 list-disc list-inside">
-                            <li>
-                                Unable to proceed.
-                                If you believe this is an error or require assistance, please contact the System
-                                Administrator through
-                                <b>Agapay</b> (<a href="https://agapay.usm.edu.ph/"
-                                    target="_blank">https://agapay.usm.edu.ph/</a>),
-                                the official ticketing system of the University of Southern Mindanao.
-                            </li>
-                        </ul>
+                <x-prereg-info-card
+                    variant="sky"
+                    icon="info"
+                    eyebrow="USMCEE Pre-registration Update"
+                    badge="Action Required"
+                    title="Information! Unable to Proceed"
+                    message="Unable to proceed with your profile registration at this time.">
+                    <div class="text-sm leading-6 text-slate-600 prereg-info-list">
+                        If you believe this is an error or require assistance, please contact the System Administrator
+                        through <strong class="font-semibold text-slate-800 prereg-info-strong">Agapay</strong>
+                        (<a href="https://agapay.usm.edu.ph/" target="_blank" rel="noopener noreferrer"
+                            class="font-semibold underline text-sky-600 hover:text-sky-700">https://agapay.usm.edu.ph/</a>),
+                        the official ticketing system of the University of Southern Mindanao.
                     </div>
-                </div>
+
+                    <x-slot:actions>
+                        <a href="https://agapay.usm.edu.ph/" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white transition rounded-xl shadow-xs bg-sky-600 hover:bg-sky-700">
+                            <i data-lucide="external-link" class="size-4"></i>
+                            Open Agapay Support
+                        </a>
+                        <a href="{{ route('student.prereg.index') }}"
+                            class="prereg-info-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold transition border rounded-xl border-slate-200 bg-white text-slate-700 hover:bg-slate-50">
+                            <i data-lucide="arrow-left" class="size-4"></i>
+                            Back to Pre-registration
+                        </a>
+                    </x-slot:actions>
+                </x-prereg-info-card>
             </div>
         @endif
 
