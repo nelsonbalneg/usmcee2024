@@ -472,22 +472,19 @@ use Carbon\Carbon; @endphp
             });
 
             document.addEventListener("DOMContentLoaded", function() {
+                const birthdateCutoff = @json(now()->subYears(16)->toDateString());
                 flatpickr("#birthdate", {
                     dateFormat: "M d, Y", // Display format for the date
-                    maxDate: "2009-12-31", // Limit selection to November 6, 2010, for 14 years or older
-                    disable: [{
-                        from: "2009-12-31", // Disable all dates from November 7, 2010, onwards
-                        to: new Date() // Current date or any future date
-                    }],
+                    maxDate: birthdateCutoff, // Applicants must be at least 16 today
                     onReady: function(selectedDates, dateStr, instance) {
-                        instance.jumpToDate("2009-12-31"); // Opens calendar at the last allowed date
+                        instance.jumpToDate(birthdateCutoff); // Opens calendar at the last allowed date
                     },
                     onChange: function(selectedDates, dateStr, instance) {
                         const selectedDate = selectedDates[0];
-                        if (selectedDate && selectedDate > new Date("2009-12-31")) {
-                            instance.clear(); // Clears selection if date is beyond November 6, 2010
+                        if (selectedDate && selectedDate > instance.parseDate(birthdateCutoff, "Y-m-d")) {
+                            instance.clear(); // Clears selection if birthdate exceeds the cutoff
                             Toastify({
-                                text: 'Only students aged 14 years old or older can apply.',
+                                text: 'Only students aged 16 years old or older can apply.',
                                 duration: 5000,
                                 gravity: "top",
                                 position: "right",

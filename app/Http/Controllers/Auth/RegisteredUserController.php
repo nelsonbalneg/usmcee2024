@@ -77,13 +77,14 @@ class RegisteredUserController extends Controller
                 'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
                 'phone' => ['required', 'string', 'unique:' . User::class, 'regex:/^09\d{2}-\d{3}-\d{4}$/'],
                 'password' => ['required', 'confirmed', Rules\Password::defaults()],
-                'birthdate' => ['required', 'date']
+                'birthdate' => ['required', 'date', 'before_or_equal:' . now()->subYears(16)->toDateString()]
             ],
             [
                 'phone.unique' => 'The phone number is already in use. Please use a different number.',
                 'email.unique' => 'The email address is already taken. Please use a different email.',
                 'phone.regex' => 'The phone number must contain exactly 11 digits.',
                 'birthdate.required' => 'The birthdate is required.',
+                'birthdate.before_or_equal' => 'Only students aged 16 years old or older can apply.',
                 'sex.required' => 'Sex is required.',
             ]
         );
