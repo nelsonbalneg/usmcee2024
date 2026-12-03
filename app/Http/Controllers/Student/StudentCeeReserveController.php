@@ -239,14 +239,17 @@ class StudentCeeReserveController extends Controller
 
     public function countActiveSlots(Request $request)
     {
-        $campus = $request->input('campus');
+        $campus = $request->validate(['campus' => ['required', 'string', 'max:100']])['campus'];
 
-        $activeSlots = DB::table('rooms')
-            ->join('cee_sessions', 'rooms.cee_session_id', '=', 'cee_sessions.id') // Join cee_session table
-            ->where('rooms.campus', $campus)
-            ->where('cee_sessions.status', 'active') // Check if the session is active
-            ->where('rooms.status', 'active')
-            ->sum('rooms.capacity');
+        // Display totals may lag by ten seconds; booking still checks live capacity.
+        $activeSlots = Cache::remember('reservation:active-slots:' . hash('sha256', $campus), 10, function () use ($campus) {
+            return DB::table('rooms')
+                ->join('cee_sessions', 'rooms.cee_session_id', '=', 'cee_sessions.id')
+                ->where('rooms.campus', $campus)
+                ->where('cee_sessions.status', 'active')
+                ->where('rooms.status', 'active')
+                ->sum('rooms.capacity');
+        });
 
         return response()->json(['activeSlots' => $activeSlots]);
     }

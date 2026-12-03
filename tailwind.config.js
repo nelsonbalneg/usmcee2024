@@ -11,6 +11,12 @@ export default {
 
     theme: {
         extend: {
+            spacing: {
+                header: '4.375rem',
+                'vertical-menu': '16.25rem',
+                'vertical-menu-md': '10.3125rem',
+                'vertical-menu-sm': '4.375rem',
+            },
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },

@@ -831,26 +831,47 @@
 
     <script>
         let selectedCampus = '';
+        let slotsRequest = null;
 
         // Function to fetch and update active slots
         function fetchActiveSlots() {
-            if (selectedCampus) {
-                fetch("{{ route('student.count-active-slots') }}?campus=" + encodeURIComponent(selectedCampus))
-                    .then(response => response.json())
-                    .then(data => {
-                        document.getElementById('activeSlots').innerText = data.activeSlots;
+            if (selectedCampus && !document.hidden && !slotsRequest) {
+                const campus = selectedCampus;
+                const controller = new AbortController();
+                slotsRequest = controller;
+                fetch("{{ route('student.count-active-slots') }}?campus=" + encodeURIComponent(campus), {
+                        signal: controller.signal
                     })
-                    .catch(error => console.error('Error fetching slots:', error));
+                    .then(response => {
+                        if (!response.ok) throw new Error('Unable to fetch available slots');
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (campus === selectedCampus) {
+                            document.getElementById('activeSlots').innerText = data.activeSlots;
+                        }
+                    })
+                    .catch(error => {
+                        if (error.name !== 'AbortError') console.error('Error fetching slots:', error);
+                    })
+                    .finally(() => {
+                        if (slotsRequest === controller) slotsRequest = null;
+                    });
             }
         }
 
         document.getElementById('examcampus').addEventListener('change', function() {
+            if (slotsRequest) {
+                slotsRequest.abort();
+                slotsRequest = null;
+            }
             selectedCampus = this.value;
             let activeSlotsLabel = document.getElementById('activeSlotsLabel');
             let selectedCampusSpan = document.getElementById('selectedCampus');
 
             if (selectedCampus) {
                 selectedCampusSpan.innerText = selectedCampus;
+                document.getElementById('activeSlots').innerText = 'Loading...';
                 activeSlotsLabel.classList.remove('hidden'); // Show label
                 fetchActiveSlots(); // Fetch immediately when user selects a campus
             } else {
@@ -858,8 +879,17 @@
             }
         });
 
-        // Automatically fetch active slots every 10 seconds
-        setInterval(fetchActiveSlots, 10000);
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden && slotsRequest) {
+                slotsRequest.abort();
+                slotsRequest = null;
+            } else if (!document.hidden) {
+                fetchActiveSlots();
+            }
+        });
+
+        // Refresh once per minute while visible, with at most one request in flight.
+        setInterval(fetchActiveSlots, 60000);
     </script>
 
 

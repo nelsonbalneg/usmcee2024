@@ -11,6 +11,18 @@
 
     <x-page-header title="USMCEE - Profile" subtitle="Manage your personal profile" :breadcrumbs="[['label' => 'Home', 'url' => route('dashboard')], ['label' => 'My Profile', 'url' => '#!']]" />
 
+    @if (empty($studentdetails->photo))
+        <div role="status"
+            class="flex items-start gap-2 mb-3 rounded-md"
+            style="padding: 10px 14px; color: #475569; background-color: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #d97706; font-size: 13px; line-height: 1.5;">
+            <i data-lucide="image-plus" class="mt-0.5 size-4 shrink-0" style="color: #b45309;" aria-hidden="true"></i>
+            <p style="margin: 0;">
+                <strong style="color: #334155; font-weight: 600;">Photo required.</strong>
+                Use the photo icon below to upload your picture, complete your profile, and reserve a slot.
+            </p>
+        </div>
+    @endif
+
     <!--start grid-->
     <div class="grid grid-cols-1 gap-x-5 xl:grid-cols-12">
         <!--start col-->
@@ -106,34 +118,6 @@
                                     <span class="text-sm text-slate-700 dark:text-zink-100">
                                         {{ $studentdetails->birthdate }}
                                     </span>
-                                </div>
-
-                            </div>
-
-                            {{-- Notices --}}
-                            <div class="space-y-3">
-
-
-                                <div
-                                    class="flex gap-3 p-4 border rounded-2xl border-amber-200 bg-amber-50 dark:border-amber-500/20 dark:bg-amber-500/10">
-                                    {{-- Icon --}}
-                                    <i data-lucide="info" class="mt-0.5 size-4 text-amber-500 shrink-0"></i>
-
-                                    {{-- Content --}}
-                                    <div class="space-y-2 text-sm text-slate-600 dark:text-zink-300">
-
-                                        <p>
-                                            Please complete your profile to reserve a slot for
-                                            <b class="text-slate-800 dark:text-white">{{ $ceeActiveession->name }}</b>.
-                                        </p>
-
-                                        <ul class="space-y-1 list-disc list-inside">
-                                            <li>Ensure that all information provided is accurate.</li>
-                                            <li>Double-check all details before submission — changes will no longer be
-                                                allowed.</li>
-                                        </ul>
-
-                                    </div>
                                 </div>
 
                             </div>
@@ -282,6 +266,7 @@
                                 <p class="mt-2 text-sm text-custom-600">
                                     If you don’t know your School ID,
                                     <a href="{{ route('student.schoolname.index') }}"
+                                        target="_blank" rel="noopener noreferrer"
                                         class="font-medium underline hover:text-blue-800">
                                         Click here
                                     </a>
@@ -381,8 +366,21 @@
                                     <button type="submit"
                                         class="text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100">Submit</button>
                                 </div><!--end col-->
+                            @else
+                                <div class="flex justify-end gap-2 xl:col-span-12">
+                                    <button type="button" disabled
+                                        class="text-green-700 bg-green-100 border-green-100 cursor-default btn">
+                                        <i data-lucide="circle-check" class="inline-block size-4"></i>
+                                        <span class="align-middle">Submitted</span>
+                                    </button>
+                                    <a href="{{ route('student.ched-applicant-profile.index') }}"
+                                        class="text-white btn bg-custom-500 border-custom-500 hover:bg-custom-600 hover:border-custom-600">
+                                        Next <i data-lucide="arrow-right" class="inline-block size-4"></i>
+                                    </a>
+                                </div>
                             @endif
 
+                        </div><!--end grid-->
                     </form><!--end form-->
                 </div>
 
